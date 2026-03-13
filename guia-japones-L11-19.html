@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>日本語 — Lecciones 11–19</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a22;
+    --surface2: #22222e;
+    --accent: #e84057;
+    --accent2: #ff6b81;
+    --gold: #f0c040;
+    --teal: #2dd4bf;
+    --purple: #a78bfa;
+    --blue: #60a5fa;
+    --pink: #f472b6;
+    --orange: #fb923c;
+    --lime: #a3e635;
+    --text: #eee;
+    --text-muted: #8888a0;
+    --radius: 16px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    padding-bottom: 100px;
+  }
+
+  /* --- HERO --- */
+  .hero {
+    position: relative;
+    padding: 60px 24px 32px;
+    text-align: center;
+    overflow: hidden;
+    background: linear-gradient(165deg, #1a1026 0%, #0f0f13 50%, #0d1a1a 100%);
+  }
+  .hero::before {
+    content: '日本語';
+    position: absolute;
+    top: -20px; left: 50%; transform: translateX(-50%);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 140px; font-weight: 900;
+    color: rgba(232,64,87,0.06);
+    white-space: nowrap;
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(232,64,87,0.15);
+    color: var(--accent2);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    padding: 6px 16px; border-radius: 100px;
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 32px; font-weight: 900;
+    line-height: 1.2;
+    background: linear-gradient(135deg, #fff 0%, #ccc 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    color: var(--text-muted);
+    font-size: 14px; margin-top: 8px;
+  }
+
+  /* --- MAIN TABS --- */
+  .main-tabs-wrap {
+    position: sticky; top: 0; z-index: 200;
+    background: rgba(15,15,19,0.92);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .main-tabs {
+    display: flex;
+  }
+  .main-tab {
+    flex: 1;
+    padding: 14px 0;
+    text-align: center;
+    font-size: 14px; font-weight: 700;
+    color: var(--text-muted);
+    cursor: pointer;
+    position: relative;
+    transition: color 0.25s;
+    border: none; background: none;
+    font-family: inherit;
+  }
+  .main-tab.active {
+    color: #fff;
+  }
+  .main-tab.active::after {
+    content: '';
+    position: absolute; bottom: 0; left: 20%; right: 20%;
+    height: 3px;
+    background: var(--accent);
+    border-radius: 3px 3px 0 0;
+  }
+  .main-tab .tab-emoji { margin-right: 6px; }
+
+  /* --- TAB CONTENT --- */
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* --- SUB NAV PILLS --- */
+  .nav-wrap {
+    position: sticky; top: 49px; z-index: 100;
+    background: rgba(15,15,19,0.85);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    padding: 12px 0;
+  }
+  .nav-scroll {
+    display: flex; gap: 8px;
+    overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 0 16px;
+    -ms-overflow-style: none; scrollbar-width: none;
+  }
+  .nav-scroll::-webkit-scrollbar { display: none; }
+  .nav-pill {
+    flex-shrink: 0; scroll-snap-align: start;
+    padding: 8px 16px; border-radius: 100px;
+    font-size: 13px; font-weight: 600;
+    background: var(--surface); color: var(--text-muted);
+    border: 1px solid rgba(255,255,255,0.06);
+    cursor: pointer; transition: all 0.2s;
+    text-decoration: none; white-space: nowrap;
+  }
+  .nav-pill:hover, .nav-pill:active {
+    background: var(--accent); color: #fff;
+    border-color: var(--accent);
+  }
+  .nav-pill .emoji { margin-right: 4px; }
+
+  /* --- LESSON SECTION --- */
+  .lesson { padding: 32px 16px 0; }
+
+  .lesson-header {
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 24px;
+  }
+  .lesson-num {
+    width: 52px; height: 52px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 20px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  }
+  .lesson-header-text h2 { font-size: 20px; font-weight: 700; line-height: 1.2; }
+  .lesson-header-text span { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+
+  .l11 .lesson-num { background: linear-gradient(135deg, var(--accent), #c2185b); }
+  .l12 .lesson-num { background: linear-gradient(135deg, var(--purple), #7c3aed); }
+  .l13 .lesson-num { background: linear-gradient(135deg, var(--gold), #d97706); }
+  .l14 .lesson-num { background: linear-gradient(135deg, var(--teal), #0d9488); }
+  .l15 .lesson-num { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+  .l16 .lesson-num { background: linear-gradient(135deg, var(--blue), #3b82f6); }
+  .l17 .lesson-num { background: linear-gradient(135deg, var(--orange), #ea580c); }
+  .l18 .lesson-num { background: linear-gradient(135deg, var(--lime), #65a30d); }
+  .l19 .lesson-num { background: linear-gradient(135deg, var(--pink), #db2777); }
+
+  .l11 { --lc: var(--accent); }  .l12 { --lc: var(--purple); }
+  .l13 { --lc: var(--gold); }    .l14 { --lc: var(--teal); }
+  .l15 { --lc: var(--accent2); }  .l16 { --lc: var(--blue); }
+  .l17 { --lc: var(--orange); }   .l18 { --lc: var(--lime); }
+  .l19 { --lc: var(--pink); }
+
+  /* --- GRAMMAR CARDS --- */
+  .grammar-card {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius); margin-bottom: 12px; overflow: hidden;
+  }
+  .gc-top { padding: 16px; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .gc-struct {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--lc, var(--accent)); margin-bottom: 4px;
+  }
+  .gc-func { font-size: 13px; color: var(--text-muted); }
+  .gc-bottom { padding: 14px 16px; background: rgba(255,255,255,0.02); }
+  .gc-example { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: #ddd; line-height: 1.8; }
+  .gc-example .jp { display: block; font-weight: 700; font-size: 16px; }
+
+  .ojo-box {
+    background: rgba(240,192,64,0.08);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    padding: 14px 16px; margin: 16px 0;
+    font-size: 13px; line-height: 1.7; color: #ddd;
+  }
+  .ojo-box strong {
+    color: var(--gold); font-size: 12px;
+    letter-spacing: 1px; text-transform: uppercase;
+    display: block; margin-bottom: 4px;
+  }
+
+  .vocab-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--text-muted); letter-spacing: 1px;
+    text-transform: uppercase; margin: 20px 0 12px;
+  }
+  .vocab-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 8px; }
+  .vocab-chip {
+    background: var(--surface2);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px; padding: 12px;
+  }
+  .vocab-chip .vword {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--lc, var(--accent)); display: block;
+  }
+  .vocab-chip .vkana {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px; color: var(--text-muted); display: block; margin-top: 1px;
+  }
+  .vocab-chip .vmean { font-size: 12px; color: #bbb; margin-top: 4px; line-height: 1.4; }
+  .vocab-chip.wide { grid-column: 1 / -1; }
+
+  .verb-info {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius); padding: 16px; margin: 16px 0;
+  }
+  .verb-info h4 {
+    font-size: 13px; font-weight: 700;
+    color: var(--lc, var(--accent));
+    letter-spacing: 1px; text-transform: uppercase; margin-bottom: 12px;
+  }
+  .verb-row { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+  .verb-tag {
+    flex-shrink: 0; background: rgba(255,255,255,0.06);
+    color: var(--text-muted); font-size: 11px; font-weight: 700;
+    padding: 3px 10px; border-radius: 100px; margin-top: 2px;
+  }
+  .verb-row p { font-size: 13px; color: #ccc; line-height: 1.5; }
+
+  .reto {
+    position: relative; background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: var(--radius); padding: 16px; margin: 20px 0 40px; overflow: hidden;
+  }
+  .reto::before { content: '🎯'; position: absolute; top: -8px; right: -4px; font-size: 48px; opacity: 0.1; }
+  .reto h4 { font-size: 12px; font-weight: 700; color: var(--accent2); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 8px; }
+  .reto p { font-size: 14px; color: #ddd; font-style: italic; }
+
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent);
+    margin: 8px 16px;
+  }
+
+  /* ============================================ */
+  /* ===       VOCABULARIO TAB STYLES         === */
+  /* ============================================ */
+
+  .vocab-section { padding: 28px 16px 0; }
+  .vocab-section-header { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; }
+  .vocab-section-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.3);
+  }
+  .vocab-section-header h3 { font-size: 18px; font-weight: 700; line-height: 1.25; }
+  .vocab-section-header .vs-sub {
+    font-size: 12px; color: var(--text-muted); font-weight: 500;
+    display: block; margin-top: 2px;
+  }
+
+  .vc1 .vocab-section-icon { background: linear-gradient(135deg, var(--teal), #0d9488); }
+  .vc1 { --vc: var(--teal); }
+  .vc2 .vocab-section-icon { background: linear-gradient(135deg, var(--blue), #3b82f6); }
+  .vc2 { --vc: var(--blue); }
+  .vc3 .vocab-section-icon { background: linear-gradient(135deg, var(--gold), #d97706); }
+  .vc3 { --vc: var(--gold); }
+  .vc4 .vocab-section-icon { background: linear-gradient(135deg, var(--purple), #7c3aed); }
+  .vc4 { --vc: var(--purple); }
+  .vc5 .vocab-section-icon { background: linear-gradient(135deg, var(--accent2), var(--accent)); }
+  .vc5 { --vc: var(--accent2); }
+  .vc6 .vocab-section-icon { background: linear-gradient(135deg, var(--lime), #65a30d); }
+  .vc6 { --vc: var(--lime); }
+  .vc7 .vocab-section-icon { background: linear-gradient(135deg, var(--orange), #ea580c); }
+  .vc7 { --vc: var(--orange); }
+
+  .vocab-subcat {
+    font-size: 12px; font-weight: 700;
+    color: var(--vc, var(--accent));
+    letter-spacing: 0.8px; text-transform: uppercase;
+    margin: 16px 0 10px; padding-left: 2px;
+  }
+
+  .word-list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 4px; }
+  .word-item {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px; padding: 12px 14px;
+    display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap;
+  }
+  .wi-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 15px; font-weight: 700;
+    color: var(--vc, var(--accent));
+  }
+  .wi-romaji { font-family: 'Space Mono', monospace; font-size: 11px; color: var(--text-muted); }
+  .wi-es { font-size: 13px; color: #bbb; width: 100%; margin-top: 2px; }
+
+  .compact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 4px; }
+  .compact-item {
+    background: var(--surface);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 12px; padding: 10px 12px;
+  }
+  .compact-item .ci-jp {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--vc, var(--accent)); display: block;
+  }
+  .compact-item .ci-es { font-size: 11px; color: #aaa; margin-top: 2px; display: block; }
+
+  .vocab-spacer { height: 36px; }
+
+  .footer {
+    text-align: center; padding: 32px 16px;
+    color: var(--text-muted); font-size: 12px;
+  }
+  .footer span { font-family: 'Noto Sans JP', sans-serif; font-size: 14px; }
+
+  html { scroll-behavior: smooth; }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">Minna no Nihongo</div>
+  <h1>文法ガイド</h1>
+  <p>Lecciones 11 — 19</p>
+</div>
+
+<!-- MAIN TABS -->
+<div class="main-tabs-wrap">
+  <div class="main-tabs">
+    <button class="main-tab active" onclick="switchTab('capitulos', this)">
+      <span class="tab-emoji">📖</span> Capítulos
+    </button>
+    <button class="main-tab" onclick="switchTab('vocabulario', this)">
+      <span class="tab-emoji">あ</span> Vocabulario
+    </button>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- ===                  TAB: CAPÍTULOS                      === -->
+<!-- ============================================================ -->
+<div class="tab-content active" id="tab-capitulos">
+
+<div class="nav-wrap">
+  <div class="nav-scroll">
+    <a class="nav-pill" href="#l11"><span class="emoji">🕒</span> L11</a>
+    <a class="nav-pill" href="#l12"><span class="emoji">⚖️</span> L12</a>
+    <a class="nav-pill" href="#l13"><span class="emoji">✨</span> L13</a>
+    <a class="nav-pill" href="#l14"><span class="emoji">🤝</span> L14</a>
+    <a class="nav-pill" href="#l15"><span class="emoji">🚫</span> L15</a>
+    <a class="nav-pill" href="#l16"><span class="emoji">🖇️</span> L16</a>
+    <a class="nav-pill" href="#l17"><span class="emoji">❗</span> L17</a>
+    <a class="nav-pill" href="#l18"><span class="emoji">🎨</span> L18</a>
+    <a class="nav-pill" href="#l19"><span class="emoji">🏯</span> L19</a>
+  </div>
+</div>
+
+<!-- L11 -->
+<section class="lesson l11" id="l11">
+  <div class="lesson-header"><div class="lesson-num">11</div><div class="lesson-header-text"><h2>Contadores y Tiempo</h2><span>🕒 Cuantificadores, frecuencia y DAKE</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Sustantivo + Cantidad</div><div class="gc-func">Expresar número de objetos/personas</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">りんごを 4つ 買いました</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Periodo + に + Cantidad</div><div class="gc-func">Indicar frecuencia</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">1か月に 2回 映画を 見ます</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Cantidades + だけ</div><div class="gc-func">Expresar "solo" una cantidad</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">休みは 日曜日だけです</span></div></div></div>
+  <div class="ojo-box"><strong>⚠️ ¡Ojo!</strong>Los cuantificadores van <b>antes del verbo</b>, no después de la partícula del sustantivo.<br>❌ 4つを りんご 買いました<br>✅ りんごを 4つ 買いました</div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">〜つ</span><span class="vkana">ひとつ、ふたつ...</span><div class="vmean">Contador universal</div></div>
+    <div class="vocab-chip"><span class="vword">〜人</span><span class="vkana">一人、二人...</span><div class="vmean">Contador personas</div></div>
+    <div class="vocab-chip"><span class="vword">〜枚</span><span class="vkana">いちまい</span><div class="vmean">Objetos planos</div></div>
+    <div class="vocab-chip"><span class="vword">どのくらい</span><span class="vkana">donokurai</span><div class="vmean">¿Cuánto?</div></div>
+    <div class="vocab-chip wide"><span class="vword">兄弟</span><span class="vkana">きょうだい</span><div class="vmean">"Hermanos" en general</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Estudié japonés durante tres meses"</p></div>
+</section><div class="divider"></div>
+
+<!-- L12 -->
+<section class="lesson l12" id="l12">
+  <div class="lesson-header"><div class="lesson-num">12</div><div class="lesson-header-text"><h2>Comparaciones y Pasado de Adj</h2><span>⚖️ Comparar, elegir, y pasado de adjetivos-i</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Adj-i → 〜かったです</div><div class="gc-func">Pasado afirmativo de adjetivos-i</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">きのうは 暑かったです</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">S1 は S2 より Adj です</div><div class="gc-func">Comparar dos elementos</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">この車は あの車より 大きいです</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">S1 と S2 と どちらが…</div><div class="gc-func">Preguntar preferencia entre dos</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">サッカーと 野球と どちらが おもしろいですか</span></div></div></div>
+  <div class="ojo-box"><strong>⚠️ ¡Ojo!</strong>Para "el que más" en un grupo: <b>S の中で 何/どこ/だれ が 一番 Adj ですか</b>. ¡No olvides el が antes de 一番!</div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">簡単</span><span class="vkana">かんたん</span><div class="vmean">Fácil (na)</div></div>
+    <div class="vocab-chip"><span class="vword">近い</span><span class="vkana">ちかい</span><div class="vmean">Cerca (i)</div></div>
+    <div class="vocab-chip"><span class="vword">多い</span><span class="vkana">おおい</span><div class="vmean">Muchos</div></div>
+    <div class="vocab-chip"><span class="vword">天気</span><span class="vkana">てんき</span><div class="vmean">Clima</div></div>
+    <div class="vocab-chip wide"><span class="vword">一番</span><span class="vkana">いちばん</span><div class="vmean">"El más", "número uno"</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Mi hermano es más alto que yo"</p></div>
+</section><div class="divider"></div>
+
+<!-- L13 -->
+<section class="lesson l13" id="l13">
+  <div class="lesson-header"><div class="lesson-num">13</div><div class="lesson-header-text"><h2>Deseos y Propósitos</h2><span>✨ Querer cosas, querer hacer, propósito de viaje</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">S が 欲しいです</div><div class="gc-func">Deseo de poseer algo</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">わたしは 友達が 欲しいです</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V (forma-masu) たいです</div><div class="gc-func">Deseo de hacer algo</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">わたしは 遊びたいです</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Lugar へ V に 行きます</div><div class="gc-func">Propósito de un viaje</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">日本へ 勉強に 来ました</span></div></div></div>
+  <div class="ojo-box"><strong>⚠️ ¡Ojo!</strong>欲しい y 〜たい se usan <b>solo para el hablante</b> (1era persona). No podés usarlas directamente para terceros.</div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">欲しい</span><span class="vkana">ほしい</span><div class="vmean">Querer (objeto) + が</div></div>
+    <div class="vocab-chip"><span class="vword">大変</span><span class="vkana">たいへん</span><div class="vmean">Duro, terrible</div></div>
+    <div class="vocab-chip"><span class="vword">買い物</span><span class="vkana">かいもの</span><div class="vmean">Compras</div></div>
+    <div class="vocab-chip"><span class="vword">ご注文は？</span><span class="vkana">ごちゅうもんは</span><div class="vmean">¿Qué desea pedir?</div></div>
+    <div class="vocab-chip wide"><span class="vword">お腹が すきました</span><span class="vkana">おなかが すきました</span><div class="vmean">Tengo hambre</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Quiero comer sushi"</p></div>
+</section><div class="divider"></div>
+
+<!-- L14 -->
+<section class="lesson l14" id="l14">
+  <div class="lesson-header"><div class="lesson-num">14</div><div class="lesson-header-text"><h2>La Forma Te (Peticiones)</h2><span>🤝 Pedir favores, acciones en progreso, ofrecer ayuda</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-て ください</div><div class="gc-func">Pedir un favor cortésmente</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">ここに 名前を 書いて ください</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-て います</div><div class="gc-func">Acción en progreso (ahora)</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">ミラーさんは 今 電話を かけて います</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-ましょうか</div><div class="gc-func">Ofrecer ayuda</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">荷物を 持ちましょうか</span></div></div></div>
+  <div class="verb-info"><h4>Forma Te — Conjugación</h4>
+    <div class="verb-row"><span class="verb-tag">G1</span><p>Cambia según la última sílaba: i/chi/ri → <b>って</b> · mi/bi/ni → <b>んで</b></p></div>
+    <div class="verb-row"><span class="verb-tag">G2</span><p>Raíz + <b>て</b> (ej: たべます → たべて)</p></div>
+    <div class="verb-row"><span class="verb-tag">G3</span><p>します → <b>して</b> · きます → <b>きて</b></p></div>
+  </div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">つけます</span><span class="vkana">tsukemasu</span><div class="vmean">Encender</div></div>
+    <div class="vocab-chip"><span class="vword">急ぎます</span><span class="vkana">いそぎます</span><div class="vmean">Tener prisa</div></div>
+    <div class="vocab-chip"><span class="vword">見せます</span><span class="vkana">みせます</span><div class="vmean">Mostrar</div></div>
+    <div class="vocab-chip"><span class="vword">住所</span><span class="vkana">じゅうしょ</span><div class="vmean">Dirección</div></div>
+    <div class="vocab-chip wide"><span class="vword">ゆっくり</span><span class="vkana">yukkuri</span><div class="vmean">"Despacio" o "con calma"</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Por favor, abre la ventana"</p></div>
+</section><div class="divider"></div>
+
+<!-- L15 -->
+<section class="lesson l15" id="l15">
+  <div class="lesson-header"><div class="lesson-num">15</div><div class="lesson-header-text"><h2>Permiso y Prohibición</h2><span>🚫 Dar permiso, prohibir, estados permanentes</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-ても いいです</div><div class="gc-func">Dar u otorgar permiso</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">写真を 撮っても いいです</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-ては いけません</div><div class="gc-func">Prohibir una acción</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">ここで たばこを 吸っては いけません</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-て います (estado)</div><div class="gc-func">Estado permanente (vivir, conocer)</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">大阪に 住んで います</span></div></div></div>
+  <div class="ojo-box"><strong>⚠️ ¡Ojo!</strong>El negativo de 知っています es siempre <b>知りません</b>. ¡Nunca digas 知っていません!</div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">置きます</span><span class="vkana">おきます</span><div class="vmean">Poner/colocar</div></div>
+    <div class="vocab-chip"><span class="vword">作ります</span><span class="vkana">つくります</span><div class="vmean">Fabricar/cocinar</div></div>
+    <div class="vocab-chip"><span class="vword">資料</span><span class="vkana">しりょう</span><div class="vmean">Documentos</div></div>
+    <div class="vocab-chip"><span class="vword">独身</span><span class="vkana">どくしん</span><div class="vmean">Soltero/a</div></div>
+    <div class="vocab-chip wide"><span class="vword">歯医者</span><span class="vkana">はいしゃ</span><div class="vmean">Dentista</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"¿Se puede fumar aquí?"</p></div>
+</section><div class="divider"></div>
+
+<!-- L16 -->
+<section class="lesson l16" id="l16">
+  <div class="lesson-header"><div class="lesson-num">16</div><div class="lesson-header-text"><h2>Conexión de Frases</h2><span>🖇️ Unir acciones, adjetivos, y secuencias</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V1-て、V2-て、V3</div><div class="gc-func">Unir acciones cronológicas</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">神戸へ 行って、映画を 見ました</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Adj-i → 〜くて、…</div><div class="gc-func">Unir adjetivos-i</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">若くて、元気です</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V1-て から、V2</div><div class="gc-func">Acción 2 ocurre tras terminar la 1</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">お金が 入ってから、買い物に 行きます</span></div></div></div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">乗ります</span><span class="vkana">のります</span><div class="vmean">Subir a transporte (+ に)</div></div>
+    <div class="vocab-chip"><span class="vword">降ります</span><span class="vkana">おります</span><div class="vmean">Bajar de transporte (+ を)</div></div>
+    <div class="vocab-chip"><span class="vword">若い</span><span class="vkana">わかい</span><div class="vmean">Joven</div></div>
+    <div class="vocab-chip"><span class="vword">体</span><span class="vkana">からだ</span><div class="vmean">El cuerpo</div></div>
+    <div class="vocab-chip wide"><span class="vword">どうやって</span><span class="vkana">douyatte</span><div class="vmean">¿De qué manera? / ¿Cómo se hace?</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Después de cenar, veré la televisión"</p></div>
+</section><div class="divider"></div>
+
+<!-- L17 -->
+<section class="lesson l17" id="l17">
+  <div class="lesson-header"><div class="lesson-num">17</div><div class="lesson-header-text"><h2>Forma Nai (Obligaciones)</h2><span>❗ No hagas, hay que hacer, no es necesario</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-ないで ください</div><div class="gc-func">Petición negativa (por favor no…)</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">写真を 撮らないで ください</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-なければ なりません</div><div class="gc-func">Obligación (hay que…)</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">薬を 飲まなければ なりません</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-なくても いいです</div><div class="gc-func">No es necesario</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">来なくても いいです</span></div></div></div>
+  <div class="verb-info"><h4>Forma Nai — Conjugación</h4>
+    <div class="verb-row"><span class="verb-tag">G1</span><p>Columna い → columna あ + <b>ない</b></p></div>
+    <div class="verb-row"><span class="verb-tag">Exc</span><p>Si termina en vocal: い → <b>わ</b> (ej: あいます → あわない)</p></div>
+    <div class="verb-row"><span class="verb-tag">G2</span><p>Raíz + <b>ない</b></p></div>
+    <div class="verb-row"><span class="verb-tag">G3</span><p>します → <b>しない</b> · きます → <b>こない</b></p></div>
+  </div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">覚えます</span><span class="vkana">おぼえます</span><div class="vmean">Memorizar</div></div>
+    <div class="vocab-chip"><span class="vword">忘れます</span><span class="vkana">わすれます</span><div class="vmean">Olvidar</div></div>
+    <div class="vocab-chip"><span class="vword">危ない</span><span class="vkana">あぶない</span><div class="vmean">Peligroso</div></div>
+    <div class="vocab-chip"><span class="vword">大切</span><span class="vkana">たいせつ</span><div class="vmean">Importante</div></div>
+    <div class="vocab-chip wide"><span class="vword">お大事に</span><span class="vkana">おだいじに</span><div class="vmean">"Cuídese mucho"</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Debo mostrar el pasaporte"</p></div>
+</section><div class="divider"></div>
+
+<!-- L18 -->
+<section class="lesson l18" id="l18">
+  <div class="lesson-header"><div class="lesson-num">18</div><div class="lesson-header-text"><h2>Forma Diccionario (Habilidades)</h2><span>🎨 Poder hacer, hobbies, antes de…</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-dic ことが できます</div><div class="gc-func">Expresar habilidad o posibilidad</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">漢字を 読む ことが できます</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">趣味は V-dic ことです</div><div class="gc-func">Hablar de pasatiempos</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">趣味は 映画を 見る ことです</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V1-dic 前に、V2</div><div class="gc-func">Antes de hacer V1, hago V2</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">寝る まえに、本を 読みます</span></div></div></div>
+  <div class="verb-info"><h4>Forma Diccionario — Conjugación</h4>
+    <div class="verb-row"><span class="verb-tag">G1</span><p>Vocal final い → <b>う</b></p></div>
+    <div class="verb-row"><span class="verb-tag">G2</span><p>Raíz + <b>る</b></p></div>
+    <div class="verb-row"><span class="verb-tag">G3</span><p>します → <b>する</b> · きます → <b>くる</b></p></div>
+  </div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">できます</span><span class="vkana">dekimasu</span><div class="vmean">Poder, ser capaz</div></div>
+    <div class="vocab-chip"><span class="vword">洗います</span><span class="vkana">あらいます</span><div class="vmean">Lavar</div></div>
+    <div class="vocab-chip"><span class="vword">弾きます</span><span class="vkana">ひきます</span><div class="vmean">Tocar (cuerdas/piano)</div></div>
+    <div class="vocab-chip"><span class="vword">現金</span><span class="vkana">げんきん</span><div class="vmean">Efectivo</div></div>
+    <div class="vocab-chip wide"><span class="vword">なかなか</span><span class="vkana">nakanaka</span><div class="vmean">+ negativo = "no es fácil que…"</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"Mi hobby es tocar el piano"</p></div>
+</section><div class="divider"></div>
+
+<!-- L19 -->
+<section class="lesson l19" id="l19">
+  <div class="lesson-header"><div class="lesson-num">19</div><div class="lesson-header-text"><h2>Forma Ta (Experiencias)</h2><span>🏯 Experiencias pasadas, enumerar, cambios</span></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-た ことが あります</div><div class="gc-func">Haber tenido una experiencia previa</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">馬に 乗った ことが あります</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">V-たり、V-たり します</div><div class="gc-func">Enumerar acciones sin orden fijo</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">掃除したり、洗濯したり します</span></div></div></div>
+  <div class="grammar-card"><div class="gc-top"><div class="gc-struct">Adj / S に なります</div><div class="gc-func">Expresar un cambio (volverse…)</div></div><div class="gc-bottom"><div class="gc-example"><span class="jp">寒く なりました</span></div></div></div>
+  <div class="verb-info"><h4>Forma Ta — Conjugación</h4>
+    <div class="verb-row"><span class="verb-tag">Regla</span><p>Mismas reglas que la Forma Te, pero termina en <b>た</b> o <b>だ</b></p></div>
+    <div class="verb-row"><span class="verb-tag">Ej</span><p>書いて → <b>書いた</b> · 飲んで → <b>飲んだ</b></p></div>
+  </div>
+  <div class="vocab-title">Vocabulario Clave</div>
+  <div class="vocab-grid">
+    <div class="vocab-chip"><span class="vword">登ります</span><span class="vkana">のぼります</span><div class="vmean">Escalar/subir</div></div>
+    <div class="vocab-chip"><span class="vword">泊まります</span><span class="vkana">とまります</span><div class="vmean">Alojarse</div></div>
+    <div class="vocab-chip"><span class="vword">掃除します</span><span class="vkana">そうじします</span><div class="vmean">Limpiar</div></div>
+    <div class="vocab-chip"><span class="vword">眠い</span><span class="vkana">ねむい</span><div class="vmean">Tener sueño</div></div>
+    <div class="vocab-chip wide"><span class="vword">ダイエット</span><span class="vkana">daietto</span><div class="vmean">Estar a dieta</div></div>
+  </div>
+  <div class="reto"><h4>Reto</h4><p>"He estado en Japón una vez"</p></div>
+</section>
+
+</div><!-- end tab-capitulos -->
+
+
+<!-- ============================================================ -->
+<!-- ===                TAB: VOCABULARIO                      === -->
+<!-- ============================================================ -->
+<div class="tab-content" id="tab-vocabulario">
+
+<!-- 1. VERBOS: ACCIONES Y RUTINAS -->
+<section class="vocab-section vc1">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">🏠</div>
+    <div><h3>Verbos: Acciones y Rutinas</h3><span class="vs-sub">Describir qué hacés y cómo interactuás</span></div>
+  </div>
+
+  <div class="vocab-subcat">Acciones en el hogar</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">つけます</span><span class="wi-romaji">Tsukemasu</span><span class="wi-es">Encender luz / aparatos</span></div>
+    <div class="word-item"><span class="wi-jp">けします</span><span class="wi-romaji">Keshimasu</span><span class="wi-es">Apagar</span></div>
+    <div class="word-item"><span class="wi-jp">あけます</span><span class="wi-romaji">Akemasu</span><span class="wi-es">Abrir</span></div>
+    <div class="word-item"><span class="wi-jp">しめます</span><span class="wi-romaji">Shimemasu</span><span class="wi-es">Cerrar</span></div>
+    <div class="word-item"><span class="wi-jp">掃除します</span><span class="wi-romaji">Souji shimasu</span><span class="wi-es">Limpiar la habitación</span></div>
+    <div class="word-item"><span class="wi-jp">洗濯します</span><span class="wi-romaji">Sentaku shimasu</span><span class="wi-es">Lavar la ropa</span></div>
+    <div class="word-item"><span class="wi-jp">洗います</span><span class="wi-romaji">Araimasu</span><span class="wi-es">Lavar (platos, manos)</span></div>
+    <div class="word-item"><span class="wi-jp">シャワーを 浴びます</span><span class="wi-romaji">Shawaa o abimasu</span><span class="wi-es">Ducharse</span></div>
+  </div>
+
+  <div class="vocab-subcat">Vida social y compromisos</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">遊びます</span><span class="wi-romaji">Asobimasu</span><span class="wi-es">Jugar / divertirse</span></div>
+    <div class="word-item"><span class="wi-jp">迎えます</span><span class="wi-romaji">Mukaemasu</span><span class="wi-es">Acoger / recibir gente</span></div>
+    <div class="word-item"><span class="wi-jp">結婚します</span><span class="wi-romaji">Kekkon shimasu</span><span class="wi-es">Casarse</span></div>
+    <div class="word-item"><span class="wi-jp">買い物します</span><span class="wi-romaji">Kaimono shimasu</span><span class="wi-es">Hacer compras</span></div>
+    <div class="word-item"><span class="wi-jp">手伝います</span><span class="wi-romaji">Tetsudaimasu</span><span class="wi-es">Ayudar</span></div>
+    <div class="word-item"><span class="wi-jp">呼びます</span><span class="wi-romaji">Yobimasu</span><span class="wi-es">Llamar a alguien</span></div>
+    <div class="word-item"><span class="wi-jp">話します</span><span class="wi-romaji">Hanashimasu</span><span class="wi-es">Hablar</span></div>
+  </div>
+
+  <div class="vocab-subcat">Habilidades y estados</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">できます</span><span class="wi-romaji">Dekimasu</span><span class="wi-es">Poder / ser capaz</span></div>
+    <div class="word-item"><span class="wi-jp">弾きます</span><span class="wi-romaji">Hikimasu</span><span class="wi-es">Tocar instrumentos de cuerda / piano</span></div>
+    <div class="word-item"><span class="wi-jp">歌います</span><span class="wi-romaji">Utaimasu</span><span class="wi-es">Cantar</span></div>
+    <div class="word-item"><span class="wi-jp">知っています</span><span class="wi-romaji">Shitte imasu</span><span class="wi-es">Saber / conocer</span></div>
+    <div class="word-item"><span class="wi-jp">住んでいます</span><span class="wi-romaji">Sunde imasu</span><span class="wi-es">Vivir / residir</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section><div class="divider"></div>
+
+<!-- 2. VERBOS: MOVIMIENTO Y TRANSPORTE -->
+<section class="vocab-section vc2">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">🚄</div>
+    <div><h3>Verbos: Movimiento y Transporte</h3><span class="vs-sub">Desplazarte y dar indicaciones</span></div>
+  </div>
+
+  <div class="vocab-subcat">Desplazamiento básico</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">行きます</span><span class="wi-romaji">Ikimasu</span><span class="wi-es">Ir</span></div>
+    <div class="word-item"><span class="wi-jp">来ます</span><span class="wi-romaji">Kimasu</span><span class="wi-es">Venir</span></div>
+    <div class="word-item"><span class="wi-jp">帰ります</span><span class="wi-romaji">Kaerimasu</span><span class="wi-es">Regresar</span></div>
+  </div>
+
+  <div class="vocab-subcat">Uso de transportes</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">乗ります</span><span class="wi-romaji">Norimasu</span><span class="wi-es">Subir al tren / bus</span></div>
+    <div class="word-item"><span class="wi-jp">降ります</span><span class="wi-romaji">Orimasu</span><span class="wi-es">Bajar</span></div>
+    <div class="word-item"><span class="wi-jp">乗り換えます</span><span class="wi-romaji">Norikaemasu</span><span class="wi-es">Hacer trasbordo</span></div>
+    <div class="word-item"><span class="wi-jp">かかります</span><span class="wi-romaji">Kakarimasu</span><span class="wi-es">Tardar tiempo / costar dinero</span></div>
+    <div class="word-item"><span class="wi-jp">曲がります</span><span class="wi-romaji">Magarimasu</span><span class="wi-es">Doblar / girar</span></div>
+    <div class="word-item"><span class="wi-jp">止めます</span><span class="wi-romaji">Tomemasu</span><span class="wi-es">Parar / detener un vehículo</span></div>
+  </div>
+
+  <div class="vocab-subcat">Actividades de viaje</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">登ります</span><span class="wi-romaji">Noborimasu</span><span class="wi-es">Escalar / subir una montaña</span></div>
+    <div class="word-item"><span class="wi-jp">泊まります</span><span class="wi-romaji">Tomarimasu</span><span class="wi-es">Alojarse en un hotel</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section><div class="divider"></div>
+
+<!-- 3. TIEMPO, CANTIDAD Y FRECUENCIA -->
+<section class="vocab-section vc3">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">🕒</div>
+    <div><h3>Tiempo, Cantidad y Frecuencia</h3><span class="vs-sub">Contadores y periodos (Lección 11)</span></div>
+  </div>
+
+  <div class="vocab-subcat">Contadores (sufijos)</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">〜つ</span><span class="ci-es">Objetos en general</span></div>
+    <div class="compact-item"><span class="ci-jp">〜人 (nin)</span><span class="ci-es">Personas</span></div>
+    <div class="compact-item"><span class="ci-jp">〜枚 (mai)</span><span class="ci-es">Objetos planos</span></div>
+    <div class="compact-item"><span class="ci-jp">〜台 (dai)</span><span class="ci-es">Maquinaria / vehículos</span></div>
+    <div class="compact-item"><span class="ci-jp">〜回 (kai)</span><span class="ci-es">Veces</span></div>
+  </div>
+
+  <div class="vocab-subcat">Periodos de tiempo</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">〜時間 (jikan)</span><span class="ci-es">Horas</span></div>
+    <div class="compact-item"><span class="ci-jp">〜週間 (shuukan)</span><span class="ci-es">Semanas</span></div>
+    <div class="compact-item"><span class="ci-jp">〜か月 (kagetsu)</span><span class="ci-es">Meses</span></div>
+    <div class="compact-item"><span class="ci-jp">〜年 (nen)</span><span class="ci-es">Años</span></div>
+  </div>
+
+  <div class="vocab-subcat">Interrogativos de cantidad</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">いくつ</span><span class="wi-romaji">Ikutsu</span><span class="wi-es">¿Cuántos objetos?</span></div>
+    <div class="word-item"><span class="wi-jp">何人</span><span class="wi-romaji">Nan-nin</span><span class="wi-es">¿Cuántas personas?</span></div>
+    <div class="word-item"><span class="wi-jp">どのくらい</span><span class="wi-romaji">Donokurai</span><span class="wi-es">¿Cuánto tiempo / dinero?</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section><div class="divider"></div>
+
+<!-- 4. PERSONAS Y FAMILIA -->
+<section class="vocab-section vc4">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">👥</div>
+    <div><h3>Personas y Familia</h3><span class="vs-sub">Tu entorno social y personal</span></div>
+  </div>
+
+  <div class="vocab-subcat">Familia propia</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">両親 (ryoushin)</span><span class="ci-es">Padres</span></div>
+    <div class="compact-item"><span class="ci-jp">兄弟 (kyoudai)</span><span class="ci-es">Hermanos</span></div>
+    <div class="compact-item"><span class="ci-jp">兄 (ani)</span><span class="ci-es">Hermano mayor</span></div>
+    <div class="compact-item"><span class="ci-jp">姉 (ane)</span><span class="ci-es">Hermana mayor</span></div>
+    <div class="compact-item"><span class="ci-jp">弟 (otouto)</span><span class="ci-es">Hermano menor</span></div>
+    <div class="compact-item"><span class="ci-jp">妹 (imouto)</span><span class="ci-es">Hermana menor</span></div>
+  </div>
+
+  <div class="vocab-subcat">Familia de otros</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">ご両親</span><span class="wi-romaji">Goryoushin</span><span class="wi-es">Padres de alguien</span></div>
+    <div class="word-item"><span class="wi-jp">奥さん</span><span class="wi-romaji">Okusan</span><span class="wi-es">Esposa de alguien</span></div>
+    <div class="word-item"><span class="wi-jp">ご主人</span><span class="wi-romaji">Goshujin</span><span class="wi-es">Esposo de alguien</span></div>
+  </div>
+
+  <div class="vocab-subcat">Estados y ocupaciones</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">独身 (dokushin)</span><span class="ci-es">Soltero/a</span></div>
+    <div class="compact-item"><span class="ci-jp">学生 (gakusei)</span><span class="ci-es">Estudiante</span></div>
+    <div class="compact-item"><span class="ci-jp">会社員 (kaishain)</span><span class="ci-es">Empleado</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section><div class="divider"></div>
+
+<!-- 5. ADJETIVOS -->
+<section class="vocab-section vc5">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">🌡️</div>
+    <div><h3>Adjetivos: Cualidades y Salud</h3><span class="vs-sub">Opiniones, sensaciones, descripciones</span></div>
+  </div>
+
+  <div class="vocab-subcat">Atributos físicos</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">若い</span><span class="wi-romaji">Wakai</span><span class="wi-es">Joven</span></div>
+    <div class="word-item"><span class="wi-jp">長い</span><span class="wi-romaji">Nagai</span><span class="wi-es">Largo</span></div>
+    <div class="word-item"><span class="wi-jp">短い</span><span class="wi-romaji">Mijikai</span><span class="wi-es">Corto</span></div>
+    <div class="word-item"><span class="wi-jp">背が 高い</span><span class="wi-romaji">Se ga takai</span><span class="wi-es">Alto de estatura</span></div>
+    <div class="word-item"><span class="wi-jp">頭が いい</span><span class="wi-romaji">Atama ga ii</span><span class="wi-es">Inteligente</span></div>
+  </div>
+
+  <div class="vocab-subcat">Sensaciones y sentimientos</div>
+  <div class="word-list">
+    <div class="word-item"><span class="wi-jp">欲しい</span><span class="wi-romaji">Hoshii</span><span class="wi-es">Desear algo</span></div>
+    <div class="word-item"><span class="wi-jp">眠い</span><span class="wi-romaji">Nemui</span><span class="wi-es">Tener sueño</span></div>
+    <div class="word-item"><span class="wi-jp">強い</span><span class="wi-romaji">Tsuyoi</span><span class="wi-es">Fuerte</span></div>
+    <div class="word-item"><span class="wi-jp">弱い</span><span class="wi-romaji">Yowai</span><span class="wi-es">Débil</span></div>
+    <div class="word-item"><span class="wi-jp">大変 [な]</span><span class="wi-romaji">Taihen</span><span class="wi-es">Duro / pesado / terrible</span></div>
+    <div class="word-item"><span class="wi-jp">大切 [な]</span><span class="wi-romaji">Taisetsu</span><span class="wi-es">Importante</span></div>
+    <div class="word-item"><span class="wi-jp">危ない</span><span class="wi-romaji">Abunai</span><span class="wi-es">Peligroso</span></div>
+  </div>
+
+  <div class="vocab-subcat">Salud y cuerpo humano</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">体 (karada)</span><span class="ci-es">Cuerpo</span></div>
+    <div class="compact-item"><span class="ci-jp">頭 (atama)</span><span class="ci-es">Cabeza</span></div>
+    <div class="compact-item"><span class="ci-jp">目 (me)</span><span class="ci-es">Ojo</span></div>
+    <div class="compact-item"><span class="ci-jp">耳 (mimi)</span><span class="ci-es">Oreja</span></div>
+    <div class="compact-item"><span class="ci-jp">足 (ashi)</span><span class="ci-es">Pierna / pie</span></div>
+    <div class="compact-item"><span class="ci-jp">風邪 (kaze)</span><span class="ci-es">Resfriado</span></div>
+    <div class="compact-item"><span class="ci-jp">熱 (netsu)</span><span class="ci-es">Fiebre</span></div>
+    <div class="compact-item"><span class="ci-jp">病気 (byouki)</span><span class="ci-es">Enfermedad</span></div>
+    <div class="compact-item"><span class="ci-jp">病院 (byouin)</span><span class="ci-es">Hospital</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section><div class="divider"></div>
+
+<!-- 6. OCIO, NATURALEZA Y LUGARES -->
+<section class="vocab-section vc6">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">🏞️</div>
+    <div><h3>Ocio, Naturaleza y Lugares</h3><span class="vs-sub">Pasatiempos y el mundo exterior</span></div>
+  </div>
+
+  <div class="vocab-subcat">Deportes y hobbies</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">ゴルフ</span><span class="ci-es">Golf</span></div>
+    <div class="compact-item"><span class="ci-jp">相撲 (sumou)</span><span class="ci-es">Sumo</span></div>
+    <div class="compact-item"><span class="ci-jp">テニス</span><span class="ci-es">Tenis</span></div>
+    <div class="compact-item"><span class="ci-jp">パチンコ</span><span class="ci-es">Pachinko</span></div>
+    <div class="compact-item"><span class="ci-jp">趣味 (shumi)</span><span class="ci-es">Afición / hobby</span></div>
+  </div>
+
+  <div class="vocab-subcat">Lugares de la ciudad</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">公園 (kouen)</span><span class="ci-es">Parque</span></div>
+    <div class="compact-item"><span class="ci-jp">喫茶店 (kissaten)</span><span class="ci-es">Cafetería</span></div>
+    <div class="compact-item"><span class="ci-jp">市役所 (shiyakusho)</span><span class="ci-es">Ayuntamiento</span></div>
+    <div class="compact-item"><span class="ci-jp">スーパー</span><span class="ci-es">Supermercado</span></div>
+  </div>
+
+  <div class="vocab-subcat">Naturaleza</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">海 (umi)</span><span class="ci-es">Mar</span></div>
+    <div class="compact-item"><span class="ci-jp">山 (yama)</span><span class="ci-es">Montaña</span></div>
+    <div class="compact-item"><span class="ci-jp">川 (kawa)</span><span class="ci-es">Río</span></div>
+    <div class="compact-item"><span class="ci-jp">町 (machi)</span><span class="ci-es">Pueblo / ciudad</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section><div class="divider"></div>
+
+<!-- 7. COMIDA Y MENÚ -->
+<section class="vocab-section vc7">
+  <div class="vocab-section-header">
+    <div class="vocab-section-icon">🍱</div>
+    <div><h3>Comida y Menú</h3><span class="vs-sub">Lecciones 11 y 13 — restaurantes</span></div>
+  </div>
+
+  <div class="vocab-subcat">Platos comunes</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">寿司 (sushi)</span><span class="ci-es">Sushi</span></div>
+    <div class="compact-item"><span class="ci-jp">天ぷら (tenpura)</span><span class="ci-es">Tempura</span></div>
+    <div class="compact-item"><span class="ci-jp">牛丼 (gyudon)</span><span class="ci-es">Arroz con carne</span></div>
+    <div class="compact-item"><span class="ci-jp">カレーライス</span><span class="ci-es">Curry con arroz</span></div>
+    <div class="compact-item"><span class="ci-jp">サンドイッチ</span><span class="ci-es">Sándwich</span></div>
+  </div>
+
+  <div class="vocab-subcat">Bebidas</div>
+  <div class="compact-grid">
+    <div class="compact-item"><span class="ci-jp">コーヒー</span><span class="ci-es">Café</span></div>
+    <div class="compact-item"><span class="ci-jp">お茶 (ocha)</span><span class="ci-es">Té verde</span></div>
+    <div class="compact-item"><span class="ci-jp">ジュース</span><span class="ci-es">Jugo</span></div>
+    <div class="compact-item"><span class="ci-jp">ビール</span><span class="ci-es">Cerveza</span></div>
+  </div>
+  <div class="vocab-spacer"></div>
+</section>
+
+</div><!-- end tab-vocabulario -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <span>頑張って！</span><br>
+  Guía de gramática — Lecciones 11 a 19
+</div>
+
+<script>
+function switchTab(tab, btn) {
+  document.querySelectorAll('.main-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
